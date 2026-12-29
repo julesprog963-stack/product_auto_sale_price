@@ -16,7 +16,6 @@ Enfoque técnico
 - No se toca ``list_price`` como campo computado; se actualiza mediante ``onchange``, ``create/write`` y la acción masiva, evitando loops y manteniendo compatibilidad con listas de precios estándar.
 - Defaults desde categoría se aplican al crear/cambiar categoría en el formulario, pero el flag por producto sigue mandando.
 
-
 Pruebas rápidas
 ---------------
 - En producto: activar "Precio de venta automático", elegir tipo de fórmula y valor, cambiar costo y verificar que "Precio de Venta" se actualiza y persiste.

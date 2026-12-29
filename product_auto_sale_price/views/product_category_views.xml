@@ -5,11 +5,27 @@
         <field name="model">product.category</field>
         <field name="inherit_id" ref="product.product_category_form_view"/>
         <field name="arch" type="xml">
-            <xpath expr="//group[@name='first']" position="inside">
-                <group groups="product_auto_sale_price.group_auto_sale_price_manager">
-                    <field name="x_default_auto_price_enabled"/>
-                    <field name="x_default_formula_type"/>
-                    <field name="x_default_formula_value"/>
+            <xpath expr="//group[@name='first']" position="after">
+                <group string="Precio de venta automático">
+                    <group>
+                        <field name="x_default_auto_price_enabled"/>
+                        <field name="x_default_formula_type"/>
+                        <field name="x_default_formula_value"
+                               invisible="not x_default_formula_type"/>
+                    </group>
+                    <group>
+                        <div colspan="2" class="text-muted small mb-2">
+                            Los productos sin fórmula propia heredan esta regla automáticamente.
+                            Al modificarla se recalculan los que tienen el cálculo activo.
+                        </div>
+                        <div colspan="2">
+                            <button name="action_recompute_category_products"
+                                    type="object"
+                                    string="Recalcular productos"
+                                    class="btn btn-secondary btn-sm"
+                                    icon="fa-refresh"/>
+                        </div>
+                    </group>
                 </group>
             </xpath>
         </field>

@@ -1,31 +1,18 @@
-# Product Automatic Sale Price
+# Product Automatic Sale Price (`17.0.2.0.0`)
 
-Calcula `list_price` en productos a partir del costo usando fórmulas heredables desde la categoría. Incluye acción masiva para recalcular precios sin tocar el core. Ícono en `static/description/icon.png` incluido en el manifest.
+Calcula automáticamente `list_price` en productos de Odoo 17 a partir del costo (`standard_price`) con fórmulas heredables dinámicamente desde la categoría.
 
-## Funcionalidad
-- Campos en producto (`product.template`): habilitar cálculo automático, tipo de fórmula (porcentaje/coeficiente/suma fija), valor, y campos de solo lectura para mostrar origen/tipo/valor efectivo.
-- Campos en categoría (`product.category`): activar auto precio por defecto y definir fórmula/valor por defecto para productos sin fórmula propia.
-- Fallback producto → categoría: si el producto no define fórmula se usa la de la categoría. Al cambiar la fórmula por defecto de la categoría se recalculan sus productos que usan la herencia y tienen el flag activo.
-- Acción masiva “Recalcular precios de venta” en la vista lista de productos (Actions) que recalcula `list_price` de los seleccionados sin abrir fichas.
-- Cálculo: `percent = costo * (1 + valor/100)`, `factor = costo * valor`, `fixed = costo + valor`; se redondea con la moneda del producto.
+## Mejoras en `17.0.2.0.0`
+- **Herencia dinámica real:** al crear o cambiar de categoría, solo se activa `x_auto_price_enabled` si la categoría lo define por defecto; **no** se copian los campos de fórmula al producto, manteniendo `x_formula_source = 'category'` para que los cambios en la categoría propaguen automáticamente.
+- **Sincronización de variantes:** actualiza el precio cuando cambia `standard_price` directamente en `product.product` (en productos de una variante).
+- **Validaciones y seguridad:** impide coeficientes negativos y porcentajes menores a `-100 %`, evita precios negativos (`max(0.0, ...)`) y respeta el contexto `skip_auto_sale_price`.
+- **Interfaz y acción masiva:** bloque a ancho completo en producto, badge de origen (*Categoría* / *Producto*), filtros de búsqueda, botones *Recalcular ahora* / *Recalcular productos* y notificación con conteo de registros actualizados.
+- **Pruebas automatizadas:** suite `tests/test_auto_sale_price.py` (`7/7` pruebas OK en Odoo 17).
 
-## Enfoque técnico
-- No se toca `list_price` como campo computado; se actualiza mediante `onchange`, `create/write` y la acción masiva, evitando loops y manteniendo compatibilidad con listas de precios estándar.
-- Defaults desde categoría se aplican al crear/cambiar categoría en el formulario, pero el flag por producto sigue mandando.
+## Fórmulas
+- **Porcentaje:** `costo * (1 + valor / 100)`
+- **Coeficiente:** `costo * valor`
+- **Suma fija:** `costo + valor`
 
-
-## Uso rápido
-- Producto: activar “Precio de venta automático”, elegir tipo (porcentaje/coeficiente/suma fija) y valor. Al cambiar costo o fórmula, el Precio de Venta se recalcula y queda persistente.
-- Fallback: dejar fórmula vacía en producto; configurar fórmula por defecto en la categoría y (opcional) activar default auto. El producto tomará la fórmula de su categoría.
-- Acción masiva: en la lista de productos, seleccionar varios y ejecutar “Recalcular precios de venta” en el menú Actions; procesa los seleccionados sin abrir fichas.
-- Pricelists: cualquier lista basada en “Sales Price” usará el `list_price` calculado.
-
-## Pruebas rápidas
-- En producto: activar “Precio de venta automático”, elegir tipo de fórmula y valor, cambiar costo y verificar que `Precio de Venta` se actualiza y persiste.
-- Fallback: dejar fórmula vacía en producto, configurar fórmula en categoría y activar el flag; comprobar que el precio usa la categoría.
-- Acción masiva: en la lista de productos seleccionar varios y ejecutar “Recalcular precios de venta”; confirmar que los precios cambian sin abrir las fichas.
-- Pricelists: usar una lista basada en `Sales Price` y validar que toma el `list_price` resultante.
-
-## Notas de migración
-- Paquete listo en `product_auto_sale_price.zip` con la carpeta `product_auto_sale_price/` en la raíz (sin `custom_addons`).
-- Colocar el contenido en la ruta de addons de destino y hacer upgrade fuerte por CLI como arriba.
+## Licencia
+LGPL-3 · JDA SOLUTIONS · https://julesprog963-stack.github.io/odoo-modulos-jda/#/modulo/product_auto_sale_price

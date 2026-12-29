@@ -1,17 +1,38 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="utf-8"/>
-    <title>Product Automatic Sale Price</title>
-</head>
-<body>
-    <h1>Product Automatic Sale Price</h1>
-    <p>Calcula el precio de venta (<code>list_price</code>) a partir del costo usando fórmulas heredables de producto o categoría, con acción masiva para recalcular.</p>
+<section style="font-family:Inter,Segoe UI,Arial,sans-serif;color:#1e293b;max-width:960px;margin:0 auto;padding:16px 12px 32px;line-height:1.55;">
+  <div style="text-align:center;margin:0 0 26px;">
+    <img src="banner.png" alt="Product Automatic Sale Price" style="width:100%;max-width:960px;height:auto;border-radius:12px;border:1px solid #cbd5e1;"/>
+  </div>
+  <div style="margin:0 0 24px;">
+    <h2 style="font-size:20px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:6px;margin:0 0 12px;">Descripci&oacute;n general</h2>
+    <p>Calcula autom&aacute;ticamente el precio de venta (<code>list_price</code>) en productos de Odoo 17 a partir del costo (<code>standard_price</code>) mediante f&oacute;rmulas de <strong>porcentaje</strong>, <strong>coeficiente</strong> o <strong>suma fija</strong>. En la versi&oacute;n <code>17.0.2.0.0</code> la herencia de categor&iacute;a es din&aacute;mica: los productos sin f&oacute;rmula propia permanecen vinculados a la categor&iacute;a y se actualizan autom&aacute;ticamente cuando cambia su regla por defecto.</p>
+    <p>Tambi&eacute;n escucha cambios de costo directo en variantes (<code>product.product</code>), valida valores inv&aacute;lidos, evita precios negativos, ofrece filtros de b&uacute;squeda, botones de rec&aacute;lculo con notificaci&oacute;n e incluye 7 pruebas automatizadas.</p>
+  </div>
+  <div style="margin:0 0 24px;">
+    <h2 style="font-size:20px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:6px;margin:0 0 12px;">Novedades 17.0.2.0.0</h2>
     <ul>
-        <li>Fórmulas: porcentaje, coeficiente o suma fija.</li>
-        <li>Fallback producto → categoría.</li>
-        <li>Acción masiva en lista de productos.</li>
-        <li>Icono en <code>static/description/icon.png</code>.</li>
+      <li><strong>Herencia din&aacute;mica corregida:</strong> al crear o cambiar categor&iacute;a ya no se copia la f&oacute;rmula al producto; <code>x_formula_source</code> permanece en <em>Categor&iacute;a</em>.</li>
+      <li><strong>Sincronizaci&oacute;n de variantes:</strong> actualizar <code>standard_price</code> en <code>product.product</code> (ej. recepciones o costeo) recalcula el precio autom&aacute;ticamente.</li>
+      <li><strong>Validaciones y protecci&oacute;n:</strong> bloquea coeficientes negativos y porcentajes &lt; -100 %, limita precios m&iacute;nimos a <code>0.0</code> y respeta <code>skip_auto_sale_price</code>.</li>
+      <li><strong>UX mejorada:</strong> bloque a ancho completo en producto, badges <em>Categor&iacute;a</em> / <em>Producto</em>, filtros en b&uacute;squeda, botones <em>Recalcular ahora</em> y <em>Recalcular productos</em> y notificaci&oacute;n en acci&oacute;n masiva.</li>
     </ul>
-</body>
-</html>
+  </div>
+  <div style="margin:0 0 24px;">
+    <h2 style="font-size:20px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:6px;margin:0 0 12px;">Capturas</h2>
+    <div style="margin:0 0 22px;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;background:#f8fafc;"><div style="padding:10px 16px;border-bottom:1px solid #e2e8f0;font-weight:700;font-size:13.5px;color:#0f172a;">Regla por defecto en categoría</div><img src="screenshot_01.png" alt="Regla por defecto en categoría" style="width:100%;max-width:100%;height:auto;display:block;"/></div>
+<div style="margin:0 0 22px;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;background:#f8fafc;"><div style="padding:10px 16px;border-bottom:1px solid #e2e8f0;font-weight:700;font-size:13.5px;color:#0f172a;">Herencia dinámica en producto</div><img src="screenshot_02.png" alt="Herencia dinámica en producto" style="width:100%;max-width:100%;height:auto;display:block;"/></div>
+<div style="margin:0 0 22px;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;background:#f8fafc;"><div style="padding:10px 16px;border-bottom:1px solid #e2e8f0;font-weight:700;font-size:13.5px;color:#0f172a;">Fórmula propia que sobreescribe la categoría</div><img src="screenshot_03.png" alt="Fórmula propia que sobreescribe la categoría" style="width:100%;max-width:100%;height:auto;display:block;"/></div>
+<div style="margin:0 0 22px;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;background:#f8fafc;"><div style="padding:10px 16px;border-bottom:1px solid #e2e8f0;font-weight:700;font-size:13.5px;color:#0f172a;">Acción masiva Recalcular precios de venta</div><img src="screenshot_04.png" alt="Acción masiva Recalcular precios de venta" style="width:100%;max-width:100%;height:auto;display:block;"/></div>
+  </div>
+  <div style="margin:0 0 24px;">
+    <h2 style="font-size:20px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:6px;margin:0 0 12px;">Ficha t&eacute;cnica</h2>
+    <table style="width:100%;border-collapse:collapse;font-size:14px;">
+      <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:8px 10px;font-weight:700;width:30%;color:#334155;">Nombre t&eacute;cnico</td><td style="padding:8px 10px;"><code>product_auto_sale_price</code></td></tr>
+      <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:8px 10px;font-weight:700;color:#334155;">Versi&oacute;n</td><td style="padding:8px 10px;">17.0.2.0.0</td></tr>
+      <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:8px 10px;font-weight:700;color:#334155;">Autor</td><td style="padding:8px 10px;">JDA SOLUTIONS</td></tr>
+      <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:8px 10px;font-weight:700;color:#334155;">Licencia y precio</td><td style="padding:8px 10px;">LGPL-3 &middot; Gratis</td></tr>
+      <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:8px 10px;font-weight:700;color:#334155;">Dependencias</td><td style="padding:8px 10px;"><code>product</code></td></tr>
+      <tr><td style="padding:8px 10px;font-weight:700;color:#334155;">Manual interactivo</td><td style="padding:8px 10px;"><a href="https://julesprog963-stack.github.io/odoo-modulos-jda/#/modulo/product_auto_sale_price" style="color:#0284c7;text-decoration:none;">https://julesprog963-stack.github.io/odoo-modulos-jda/#/modulo/product_auto_sale_price</a></td></tr>
+    </table>
+  </div>
+  <p style="text-align:center;color:#64748b;font-size:13px;margin:20px 0 0;">Desarrollado y mantenido por <strong>JDA SOLUTIONS</strong> para Odoo 17 Community.</p>
+</section>
